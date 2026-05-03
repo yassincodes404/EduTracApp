@@ -6,13 +6,16 @@ import java.util.Scanner;
  * EduTrackAnalyzer processes whole-class data using arrays only.
  */
 public class EduTrackAnalyzer {
+    private final Scanner scanner;
 
-    public static void runAnalysis() {
-        Scanner scanner = new Scanner(System.in);
+    public EduTrackAnalyzer(Scanner scanner) {
+        this.scanner = scanner;
+    }
+
+    public void runAnalysis() {
         
-        // Arrays to store data for up to 100 students as per Task 3
         String[] names = new String[100];
-        double[][] subjectGrades = new double[100][3]; // 3 subjects: Java, Math, English
+        double[][] subjectGrades = new double[100][3]; 
         double[] averages = new double[100];
         String[] letterGrades = new String[100];
         
@@ -33,13 +36,13 @@ public class EduTrackAnalyzer {
             
             // Task 3 requires reading subject grades
             System.out.print("  Java Programming Grade: ");
-            subjectGrades[i][0] = validateGrade(scanner);
+            subjectGrades[i][0] = validateGrade();
             
             System.out.print("  Mathematics Grade: ");
-            subjectGrades[i][1] = validateGrade(scanner);
+            subjectGrades[i][1] = validateGrade();
             
             System.out.print("  English Grade: ");
-            subjectGrades[i][2] = validateGrade(scanner);
+            subjectGrades[i][2] = validateGrade();
             
             // Calculate metrics using Engine
             averages[i] = EduTrackEngine.calculateAverage(subjectGrades[i]);
@@ -53,11 +56,11 @@ public class EduTrackAnalyzer {
             return;
         }
 
-        // Print Class Report
+
         printClassReport(names, subjectGrades, averages, letterGrades, actualCount);
     }
 
-    private static double validateGrade(Scanner scanner) {
+    private double validateGrade() {
         double grade;
         while (true) {
             try {
@@ -75,7 +78,7 @@ public class EduTrackAnalyzer {
         }
     }
 
-    private static void printClassReport(String[] names, double[][] grades, double[] averages, String[] letters, int count) {
+    private void printClassReport(String[] names, double[][] grades, double[] averages, String[] letters, int count) {
         System.out.println("\n================================ CLASS REPORT ================================");
         System.out.printf("| %-10s | %-6s | %-6s | %-6s | %-7s | %-5s |%n", "Name", "Java", "Math", "Eng", "Average", "Grade");
         System.out.println("------------------------------------------------------------------------------");

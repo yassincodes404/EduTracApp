@@ -6,10 +6,20 @@ import java.util.Scanner;
  * EduTrackApp is the main integrated, menu-driven application for Task 4.
  */
 public class EduTrackApp {
+    private final Scanner scanner;
+
+    public EduTrackApp(Scanner scanner) {
+        this.scanner = scanner;
+    }
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        
+        EduTrackApp app = new EduTrackApp(scanner);
+        app.run();
+        scanner.close();
+    }
+
+    public void run() {
         // Brief specifies the system must handle a class of up to 10 students
         Student[] classRoster = new Student[10];
         int studentCount = 0;
@@ -24,7 +34,7 @@ public class EduTrackApp {
             switch (choice) {
                 case "1": // Add Student
                     if (studentCount < 10) {
-                        studentCount = addStudent(scanner, classRoster, studentCount);
+                        studentCount = addStudent(classRoster, studentCount);
                     } else {
                         System.out.println("Error: Class is full (Max 10 students).");
                     }
@@ -35,7 +45,7 @@ public class EduTrackApp {
                     break;
 
                 case "3": // Search by Name
-                    searchStudent(scanner, classRoster, studentCount);
+                    searchStudent(classRoster, studentCount);
                     break;
 
                 case "4": // Show Top Performer
@@ -47,7 +57,8 @@ public class EduTrackApp {
                     break;
 
                 case "6": // Run Task 3 Analyzer (Optional Integration)
-                    EduTrackAnalyzer.runAnalysis();
+                    EduTrackAnalyzer analyzer = new EduTrackAnalyzer(scanner);
+                    analyzer.runAnalysis();
                     break;
 
                 case "0":
@@ -59,10 +70,9 @@ public class EduTrackApp {
                     System.out.println("Invalid option. Please try again.");
             }
         }
-        scanner.close();
     }
 
-    private static void printMenu() {
+    private void printMenu() {
         System.out.println("\n===== EduTrack System Menu =====");
         System.out.println("1. Add New Student");
         System.out.println("2. Display All Students");
@@ -74,20 +84,20 @@ public class EduTrackApp {
         System.out.println("================================");
     }
 
-    private static int addStudent(Scanner scanner, Student[] roster, int count) {
+    private int addStudent(Student[] roster, int count) {
         System.out.print("Enter Student Name: ");
         String name = scanner.nextLine();
         
-        double java = getValidatedGrade(scanner, "Java Programming");
-        double math = getValidatedGrade(scanner, "Mathematics");
-        double eng = getValidatedGrade(scanner, "English");
+        double java = getValidatedGrade("Java Programming");
+        double math = getValidatedGrade("Mathematics");
+        double eng = getValidatedGrade("English");
 
         roster[count] = new Student(name, java, math, eng);
         System.out.println("Student added successfully!");
         return count + 1;
     }
 
-    private static double getValidatedGrade(Scanner scanner, String subject) {
+    private double getValidatedGrade(String subject) {
         double grade;
         while (true) {
             System.out.print("  Enter grade for " + subject + " (0-100): ");
@@ -104,15 +114,14 @@ public class EduTrackApp {
         }
     }
 
-    private static void displayAllStudents(Student[] roster, int count) {
+    private void displayAllStudents(Student[] roster, int count) {
         if (count == 0) {
             System.out.println("No students recorded.");
             return;
         }
 
-        System.out.println("\n-------------------------------- CLASS ROSTER --------------------------------");
-        System.out.printf("| %-10s | %-6s | %-6s | %-6s | %-7s | %-5s | %-7s |%n", 
-                "Name", "Java", "Math", "Eng", "Average", "Grade", "Status");
+        System.out.println("\n-------------------------------- CLASS REPORT --------------------------------");
+        System.out.printf("| %-10s | %-6s | %-6s | %-6s | %-7s | %-5s | %-7s |%n","Name", "Java", "Math", "Eng", "Average", "Grade", "Status");
         System.out.println("------------------------------------------------------------------------------");
         for (int i = 0; i < count; i++) {
             roster[i].printRecord();
@@ -120,7 +129,7 @@ public class EduTrackApp {
         System.out.println("------------------------------------------------------------------------------");
     }
 
-    private static void searchStudent(Scanner scanner, Student[] roster, int count) {
+    private void searchStudent(Student[] roster, int count) {
         if (count == 0) {
             System.out.println("No students recorded.");
             return;
@@ -144,7 +153,7 @@ public class EduTrackApp {
         }
     }
 
-    private static void showTopPerformer(Student[] roster, int count) {
+    private void showTopPerformer(Student[] roster, int count) {
         if (count == 0) {
             System.out.println("No students recorded.");
             return;
@@ -161,7 +170,7 @@ public class EduTrackApp {
         top.printRecord();
     }
 
-    private static void showStatistics(Student[] roster, int count) {
+    private void showStatistics(Student[] roster, int count) {
         if (count == 0) {
             System.out.println("No students recorded.");
             return;
